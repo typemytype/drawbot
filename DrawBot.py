@@ -72,7 +72,7 @@ class DrawBotDocument(AppKit.NSDocument):
         return True
 
     def testForExternalChanges(self):
-        if self._modDate is None:
+        if hasattr(self, "_modeDate") and self._modDate is None:
             return
         url = self.fileURL()
         if url is None:
