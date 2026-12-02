@@ -1,6 +1,5 @@
 import plistlib
 import re
-import ssl
 import subprocess
 import tempfile
 import traceback
@@ -31,8 +30,7 @@ def getCurrentVersion():
     path = "https://raw.github.com/typemytype/drawbot/master/drawBot/drawBotSettings.py"
     code = None
     try:
-        context = ssl._create_unverified_context()
-        response = urlopen(path, timeout=5, context=context)
+        response = urlopen(path, timeout=5)
         code = response.read()
         # convert to ascii and stri
         # in py3 this are bytes and a string object is needed
@@ -57,11 +55,10 @@ def downloadCurrentVersion():
     """
     path = "https://github.com/typemytype/drawbot/releases/latest/download/DrawBot.dmg"
     try:
-        context = ssl._create_unverified_context()
         request = Request(path, headers={"User-Agent": "Drawbot"})
         # download and mount
         with tempfile.NamedTemporaryFile(mode="w+b") as dmgFile:
-            response = urlopen(request, timeout=5, context=context)
+            response = urlopen(request, timeout=5)
             dmgFile.write(response.read())
             response.close()
             cmds = ["hdiutil", "attach", "-plist", dmgFile.name]

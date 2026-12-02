@@ -1,5 +1,6 @@
 import asyncio
 import os
+import certifi
 import random
 import site
 import sys
@@ -20,7 +21,11 @@ from drawBot.ui.preferencesController import PreferencesController
 from drawBot.updater import Updater
 
 
+os.environ["SSL_CERT_FILE"] = certifi.where()
+
+
 class DrawBotDocument(AppKit.NSDocument):
+
     def readFromFile_ofType_(self, path, tp):
         return True, None
 
@@ -199,7 +204,6 @@ class DrawBotAppDelegate(AppKit.NSObject):
         DrawBotPackageController()
 
     def getUrl_withReplyEvent_(self, event, reply):
-        import ssl
         from urllib.parse import urlparse
         from urllib.request import Request, urlopen
 
@@ -212,9 +216,8 @@ class DrawBotAppDelegate(AppKit.NSObject):
         if data.netloc:
             # in the cloudzzz
             pythonPath = "https://%s%s" % (data.netloc, data.path)
-            context = ssl._create_unverified_context()
             request = Request(pythonPath, headers={"User-Agent": "Drawbot"})
-            response = urlopen(request, timeout=5, context=context)
+            response = urlopen(request, timeout=5)
             code = response.read()
             response.close()
         else:

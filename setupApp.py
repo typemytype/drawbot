@@ -200,6 +200,7 @@ setup(
                 "packaging",
                 "PIL",
                 "ruff_api",
+                "certifi"
             ],
             includes=[
                 # 'csv',
