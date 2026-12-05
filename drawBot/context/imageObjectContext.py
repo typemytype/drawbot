@@ -39,7 +39,7 @@ class PILContext(BaseImageObjectContext):
 
     def __init__(self):
         if not hasPIL:
-            raise DrawBotError("The package PIL is required.")
+            raise DrawBotError("The package 'PIL' is required.")
         super().__init__()
 
     def _getObjectForData(self, data):
