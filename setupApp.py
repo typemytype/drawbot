@@ -199,6 +199,7 @@ setup(
                 "setuptools",
                 "packaging",
                 "PIL",
+                "av",
                 "ruff_api",
                 "certifi"
             ],
