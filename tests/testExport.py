@@ -130,7 +130,8 @@ class ExportTest(DrawBotBaseTest):
         defaultSize = self._saveImageAndReturnSize(".png")
         interlacedSize = self._saveImageAndReturnSize(".png", imagePNGInterlaced=True)
         # XXX Huh, seems to make no difference, output files are identical
-        self.assertEqual(defaultSize, interlacedSize)
+        # 8 years later seems to be different
+        self.assertNotEqual(defaultSize, interlacedSize)
 
     def test_imagePNGGamma(self):
         self.makeTestDrawing()
