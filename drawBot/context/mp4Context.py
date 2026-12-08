@@ -58,6 +58,9 @@ class MP4Context(PNGContext):
         self.restore()
 
     def _writeDataToFile(self, data, path, options):
+        # https://github.com/typemytype/drawbot/issues/250
+        if self.width % 2 or self.height % 2:
+            raise DrawBotError("Exporting to mp4 doesn't support odd pixel dimensions for width and height.")
         frameRate = round(1.0 / self._frameDurations[0], 3)
         frameDurations = set(self._frameDurations)
         if len(frameDurations) > 1:
