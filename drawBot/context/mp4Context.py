@@ -67,8 +67,12 @@ class MP4Context(PNGContext):
         self.video = av.open(path, "w")
         self.stream = self.video.add_stream(
             options.get("ffmpegCodec", "libx264"),
-            Fraction(frameRate)
+            # https://github.com/PyAV-Org/PyAV/issues/242
+            Fraction(frameRate).limit_denominator(65535)
         )
+        self.stream.height = self.width
+        self.stream.width = self.height
+
         try:
             super(MP4Context, self)._writeDataToFile(data, "frame.png", options)
         finally:
