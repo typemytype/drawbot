@@ -1,11 +1,7 @@
-"""Smoke tests for every Core Image filter exposed on ``ImageObject``."""
-
-import sys
 import unittest
-
-from testSupport import DrawBotBaseTest
-
+import sys
 import drawBot
+from testSupport import DrawBotBaseTest
 
 sourceImagePath = "tests/data/drawBot144.png"
 sampleImage = drawBot.ImageObject("tests/data/drawBot.png")
@@ -39,6 +35,11 @@ class ImageObjectTest(DrawBotBaseTest):
     def test_areaAverage(self):
         img = drawBot.ImageObject(sourceImagePath)
         img.areaAverage(extent=(0.0, 0.0, 640.0, 80.0))
+        img._applyFilters()
+
+    def test_areaAverageMaximumRed(self):
+        img = drawBot.ImageObject(sourceImagePath)
+        img.areaAverageMaximumRed(extent=(0.0, 0.0, 640.0, 80.0))
         img._applyFilters()
 
     def test_areaHistogram(self):
@@ -124,6 +125,18 @@ class ImageObjectTest(DrawBotBaseTest):
         img = drawBot.ImageObject(sourceImagePath)
         img.blurredRectangleGenerator(
             size=(100, 100), extent=(0.0, 0.0, 100.0, 100.0), sigma=10.0, color=(1.0, 1.0, 1.0, 1.0)
+        )
+        img._applyFilters()
+
+    def test_blurredRoundedRectangleGenerator(self):
+        img = drawBot.ImageObject(sourceImagePath)
+        img.blurredRoundedRectangleGenerator(
+            size=(100, 100),
+            extent=(0.0, 0.0, 100.0, 100.0),
+            radius=10.0,
+            smoothness=0.0,
+            sigma=10.0,
+            color=(1.0, 1.0, 1.0, 1.0),
         )
         img._applyFilters()
 
@@ -998,17 +1011,37 @@ class ImageObjectTest(DrawBotBaseTest):
         )
         img._applyFilters()
 
+    def test_roundedQRCodeGenerator(self):
+        img = drawBot.ImageObject(sourceImagePath)
+        img.roundedQRCodeGenerator(
+            size=(100, 100),
+            message=b"Hello World",
+            correctionLevel="M",
+            scale=16.0,
+            roundedMarkers=1.0,
+            roundedData=True,
+            centerSpaceSize=0.25,
+            color0=(1.0, 1.0, 1.0, 1.0),
+            color1=(0.0, 0.0, 0.0, 1.0),
+        )
+        img._applyFilters()
+
     def test_roundedRectangleGenerator(self):
         img = drawBot.ImageObject(sourceImagePath)
         img.roundedRectangleGenerator(
-            size=(100, 100), extent=(0.0, 0.0, 100.0, 100.0), radius=10.0, color=(1.0, 1.0, 1.0, 1.0)
+            size=(100, 100), extent=(0.0, 0.0, 100.0, 100.0), radius=10.0, smoothness=0.0, color=(1.0, 1.0, 1.0, 1.0)
         )
         img._applyFilters()
 
     def test_roundedRectangleStrokeGenerator(self):
         img = drawBot.ImageObject(sourceImagePath)
         img.roundedRectangleStrokeGenerator(
-            size=(100, 100), extent=(0.0, 0.0, 100.0, 100.0), radius=10.0, color=(1.0, 1.0, 1.0, 1.0), width=10.0
+            size=(100, 100),
+            extent=(0.0, 0.0, 100.0, 100.0),
+            radius=10.0,
+            smoothness=0.0,
+            color=(1.0, 1.0, 1.0, 1.0),
+            width=10.0,
         )
         img._applyFilters()
 
@@ -1050,6 +1083,11 @@ class ImageObjectTest(DrawBotBaseTest):
     def test_sharpenLuminance(self):
         img = drawBot.ImageObject(sourceImagePath)
         img.sharpenLuminance(sharpness=0.4, radius=1.69)
+        img._applyFilters()
+
+    def test_signedDistanceGradientFromRedMask(self):
+        img = drawBot.ImageObject(sourceImagePath)
+        img.signedDistanceGradientFromRedMask(maximumDistance=10.0)
         img._applyFilters()
 
     def test_sixfoldReflectedTile(self):
@@ -1204,6 +1242,11 @@ class ImageObjectTest(DrawBotBaseTest):
             width=300.0,
             opacity=0.0,
         )
+        img._applyFilters()
+
+    def test_systemToneMap(self):
+        img = drawBot.ImageObject(sourceImagePath)
+        img.systemToneMap(preferredDynamicRange=None, displayHeadroom=1.0)
         img._applyFilters()
 
     def test_temperatureAndTint(self):

@@ -361,6 +361,22 @@ class ImageObject:
         )
         self._addFilter(filterDict)
 
+    def areaAverageMaximumRed(self, extent: BoundingBox = (0.0, 0.0, 640.0, 80.0)):
+        """
+        Calculates the average and maximum red component value for the specified area in an image. The result is returned in the red and green channels of a one pixel image.
+
+        **Arguments:**
+
+        * `extent` a tuple (x, y, w, h). A rectangle that specifies the subregion of the image that you want to process.
+        """
+        # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
+        # please, do not attempt to edit it manually as it will be overriden in the future
+        filterDict = dict(
+            name="CIAreaAverageMaximumRed",
+            attributes=dict(inputExtent=AppKit.CIVector.vectorWithValues_count_(extent, 4)),
+        )
+        self._addFilter(filterDict)
+
     def areaHistogram(self, extent: BoundingBox = (0.0, 0.0, 640.0, 80.0), scale: float = 1.0, count: float = 64.0):
         """
         Calculates histograms of the R, G, B, and A channels of the specified area of an image. The output image is a one pixel tall image containing the histogram data for all four channels.
@@ -513,7 +529,7 @@ class ImageObject:
         * `size` a tuple (w, h)
         * `message` a string. The message to encode in the Aztec Barcode
         * `layers` a float. Aztec layers value between 1 and 32. Set to `None` for automatic.
-        * `compactStyle` a bool. Force a compact style Aztec code to `True` or `False`. Set to `None` for automatic.
+        * `compactStyle` a bool. Force a compact style Aztec code to true or false. Set to `None` for automatic.
         * `correctionLevel` a float. Aztec error correction value between 5 and 95
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
@@ -678,6 +694,43 @@ class ImageObject:
         )
         self._addFilter(filterDict)
 
+    def blurredRoundedRectangleGenerator(
+        self,
+        size: Size,
+        extent: BoundingBox = (0.0, 0.0, 100.0, 100.0),
+        radius: float = 10.0,
+        smoothness: float = 0.0,
+        sigma: float = 10.0,
+        color: RGBAColorTuple = (1.0, 1.0, 1.0, 1.0),
+    ):
+        """
+        Generates a blurred rounded rectangle image with the specified extent, corner radius, blur sigma, and color.
+
+        **Arguments:**
+
+        * `size` a tuple (w, h)
+        * `extent` a tuple (x, y, w, h). A rectangle that defines the extent of the effect.
+        * `radius` a float. The distance from the center of the effect.
+        * `smoothness` a float. A value to control the smoothness of the transition between the curved and linear edges of the shape.
+        * `sigma` a float. The sigma for a gaussian blur.
+        * `color` RGBA tuple Color (r, g, b, a). A color.
+        """
+        # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
+        # please, do not attempt to edit it manually as it will be overriden in the future
+        filterDict = dict(
+            name="CIBlurredRoundedRectangleGenerator",
+            attributes=dict(
+                inputExtent=AppKit.CIVector.vectorWithValues_count_(extent, 4),
+                inputRadius=radius,
+                inputSmoothness=smoothness,
+                inputSigma=sigma,
+                inputColor=AppKit.CIColor.colorWithRed_green_blue_alpha_(color[0], color[1], color[2], color[3]),
+            ),
+            size=size,
+            isGenerator=True,
+        )
+        self._addFilter(filterDict)
+
     def bokehBlur(self, radius: float = 20.0, ringAmount: float = 0.0, ringSize: float = 0.1, softness: float = 1.0):
         """
         Smooths an image using a disc-shaped convolution kernel.
@@ -687,7 +740,7 @@ class ImageObject:
         * `radius` a float. The radius determines how many pixels are used to create the blur. The larger the radius, the blurrier the result.
         * `ringAmount` a float. The amount of extra emphasis at the ring of the bokeh.
         * `ringSize` a float. The size of extra emphasis at the ring of the bokeh.
-        * `softness` a float.
+        * `softness` a float. The softness of the bokeh effect.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -1409,12 +1462,12 @@ class ImageObject:
 
         **Arguments:**
 
-        * `point0` a tuple (x, y).
-        * `point1` a tuple (x, y).
+        * `point0` a tuple (x, y). The first of two points defining a line in the image that should remain in focus
+        * `point1` a tuple (x, y). The second of two points defining a line in the image that should remain in focus
         * `saturation` a float. The amount to adjust the saturation.
-        * `unsharpMaskRadius` a float.
-        * `unsharpMaskIntensity` a float.
-        * `radius` a float. The distance from the center of the effect.
+        * `unsharpMaskRadius` a float. A float number representing the radius of the unsharpened mask effect applied to the in-focus area of effect.
+        * `unsharpMaskIntensity` a float. A float number representing the intensity of the unsharp mask effect applied to the in-focus area of effect.
+        * `radius` a float. A float representing how much to blur the portion of the image that is not near the focus line.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -1623,16 +1676,16 @@ class ImageObject:
         zoom: float = 1.0,
     ):
         """
-        Performs M.C. Escher Droste style deformation.
+        The Droste effect produces an infinite image by distorting an image into a spiral of the image within itself.
 
         **Arguments:**
 
-        * `insetPoint0` a tuple (x, y).
-        * `insetPoint1` a tuple (x, y).
-        * `strands` a float.
-        * `periodicity` a float.
-        * `rotation` a float.
-        * `zoom` a float.
+        * `insetPoint0` a tuple (x, y). The first of two points that define the rectangular frame of the effect.
+        * `insetPoint1` a tuple (x, y). The second of two points that define the rectangular frame of the effect.
+        * `strands` a float. An integer number representing the amount of strands in the effect.
+        * `periodicity` a float. An integer number representing the amount of intervals in the effect.
+        * `rotation` a float. A float number representing the angle of the rotation in degrees.
+        * `zoom` a float. A float number representing the zoom of the effect.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -1655,9 +1708,9 @@ class ImageObject:
 
         **Arguments:**
 
-        * `smallImage` an Image object.
-        * `spatialSigma` a float.
-        * `lumaSigma` a float.
+        * `smallImage` an Image object. The image that the filter upsamples.
+        * `spatialSigma` a float. A value that specifies the influence of the input image’s spatial information on the upsampling operation.
+        * `lumaSigma` a float. A value that specifies the influence of the input image’s luma information on the upsampling operation.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -3052,7 +3105,7 @@ class ImageObject:
         * `radius` a float. The radius of the curl.
         * `shadowSize` a float. The maximum size in pixels of the shadow.
         * `shadowAmount` a float. The strength of the shadow.
-        * `shadowExtent` a tuple (x, y, w, h). The rectagular portion of input image that will cast a shadow.
+        * `shadowExtent` a tuple (x, y, w, h). The rectangular portion of input image that will cast a shadow.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -3166,9 +3219,9 @@ class ImageObject:
         * `rows` a float. The number of rows in the generated barcode
         * `preferredAspectRatio` a float. The preferred aspect ratio of the generated barcode
         * `compactionMode` a float. The compaction mode of the generated barcode.
-        * `compactStyle` a bool. Force a compact style Aztec code to `True` or `False`. Set to `None` for automatic.
+        * `compactStyle` a bool. Force a compact style Aztec code to true or false. Set to `None` for automatic.
         * `correctionLevel` a float. The correction level ratio of the generated barcode
-        * `alwaysSpecifyCompaction` a bool. Force compaction style to `True` or `False`. Set to `None` for automatic.
+        * `alwaysSpecifyCompaction` a bool. Force compaction style to true or false. Set to `None` for automatic.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -3215,7 +3268,7 @@ class ImageObject:
         crop: bool = True,
     ):
         """
-        Apply a perspective correction to an image.
+        Apply a perspective correction to an image. This geometry maps four control points in the input image to a rectangle.
 
         **Arguments:**
 
@@ -3223,7 +3276,7 @@ class ImageObject:
         * `topRight` a tuple (x, y). The top right coordinate to be perspective corrected.
         * `bottomRight` a tuple (x, y). The bottom right coordinate to be perspective corrected.
         * `bottomLeft` a tuple (x, y). The bottom left coordinate to be perspective corrected.
-        * `crop` a float.
+        * `crop` a float. If true then the filter crops the output image to the rectangle that the points map to. If false, then pixels from outside the four control points remain in the output image
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
@@ -3635,11 +3688,59 @@ class ImageObject:
         )
         self._addFilter(filterDict)
 
+    def roundedQRCodeGenerator(
+        self,
+        size: Size,
+        message: str,
+        correctionLevel: str = "M",
+        scale: float = 16.0,
+        roundedMarkers: float = 1.0,
+        roundedData: bool = True,
+        centerSpaceSize: float = 0.25,
+        color0: RGBAColorTuple = (1.0, 1.0, 1.0, 1.0),
+        color1: RGBAColorTuple = (0.0, 0.0, 0.0, 1.0),
+    ):
+        """
+        Generate a QR Code image for message data.
+
+        **Arguments:**
+
+        * `size` a tuple (w, h)
+        * `message` a string. The message to encode in the QR Code
+        * `correctionLevel` a float. QR Code correction level L, M, Q, or H.
+        * `scale` a float. The scale factor to enlarge the QRCode by.
+        * `roundedMarkers` a float. If 1, then the Finder Patterns in the QRCode should have a rounded appearance. If 2, then the Alignment Patterns will also be rounded
+        * `roundedData` a float. If true then the data points in the QRCode should have a rounded appearance.
+        * `centerSpaceSize` a float. The fraction of the center space of the QRCode to fill with Color 1. If the size is 0.0 or the Correction Level is L or M, the center of the QRCode will be unaltered. The size will be limited to 0.25 if the Correction Level is Q. The size will be limited to 0.33 if the Correction Level is H.
+        * `color0` RGBA tuple Color (r, g, b, a). The background color for the QRCode
+        * `color1` RGBA tuple Color (r, g, b, a). The foreground color for the QRCode
+        """
+        # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
+        # please, do not attempt to edit it manually as it will be overriden in the future
+        filterDict = dict(
+            name="CIRoundedQRCodeGenerator",
+            attributes=dict(
+                inputMessage=AppKit.NSData.dataWithBytes_length_(message, len(message)),
+                inputCorrectionLevel=correctionLevel,
+                inputScale=scale,
+                inputRoundedMarkers=roundedMarkers,
+                inputRoundedData=roundedData,
+                inputCenterSpaceSize=centerSpaceSize,
+                inputColor0=AppKit.CIColor.colorWithRed_green_blue_alpha_(color0[0], color0[1], color0[2], color0[3]),
+                inputColor1=AppKit.CIColor.colorWithRed_green_blue_alpha_(color1[0], color1[1], color1[2], color1[3]),
+            ),
+            size=size,
+            isGenerator=True,
+            fitImage=True,
+        )
+        self._addFilter(filterDict)
+
     def roundedRectangleGenerator(
         self,
         size: Size,
         extent: BoundingBox = (0.0, 0.0, 100.0, 100.0),
         radius: float = 10.0,
+        smoothness: float = 0.0,
         color: RGBAColorTuple = (1.0, 1.0, 1.0, 1.0),
     ):
         """
@@ -3650,6 +3751,7 @@ class ImageObject:
         * `size` a tuple (w, h)
         * `extent` a tuple (x, y, w, h). A rectangle that defines the extent of the effect.
         * `radius` a float. The distance from the center of the effect.
+        * `smoothness` a float. A value to control the smoothness of the transition between the curved and linear edges of the shape.
         * `color` RGBA tuple Color (r, g, b, a). A color.
         """
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
@@ -3659,6 +3761,7 @@ class ImageObject:
             attributes=dict(
                 inputExtent=AppKit.CIVector.vectorWithValues_count_(extent, 4),
                 inputRadius=radius,
+                inputSmoothness=smoothness,
                 inputColor=AppKit.CIColor.colorWithRed_green_blue_alpha_(color[0], color[1], color[2], color[3]),
             ),
             size=size,
@@ -3671,6 +3774,7 @@ class ImageObject:
         size: Size,
         extent: BoundingBox = (0.0, 0.0, 100.0, 100.0),
         radius: float = 10.0,
+        smoothness: float = 0.0,
         color: RGBAColorTuple = (1.0, 1.0, 1.0, 1.0),
         width: float = 10.0,
     ):
@@ -3682,6 +3786,7 @@ class ImageObject:
         * `size` a tuple (w, h)
         * `extent` a tuple (x, y, w, h). A rectangle that defines the extent of the effect.
         * `radius` a float. The distance from the center of the effect.
+        * `smoothness` a float. A value to control the smoothness of the transition between the curved and linear edges of the shape.
         * `color` RGBA tuple Color (r, g, b, a). A color.
         * `width` a float. The width in pixels of the effect.
         """
@@ -3692,6 +3797,7 @@ class ImageObject:
             attributes=dict(
                 inputExtent=AppKit.CIVector.vectorWithValues_count_(extent, 4),
                 inputRadius=radius,
+                inputSmoothness=smoothness,
                 inputColor=AppKit.CIColor.colorWithRed_green_blue_alpha_(color[0], color[1], color[2], color[3]),
                 inputWidth=width,
             ),
@@ -3806,6 +3912,21 @@ class ImageObject:
         # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
         # please, do not attempt to edit it manually as it will be overriden in the future
         filterDict = dict(name="CISharpenLuminance", attributes=dict(inputSharpness=sharpness, inputRadius=radius))
+        self._addFilter(filterDict)
+
+    def signedDistanceGradientFromRedMask(self, maximumDistance: float = 10.0):
+        """
+        Produces an infinite image where the red channel contains the distance in pixels from each pixel to the mask.
+
+        **Arguments:**
+
+        * `maximumDistance` a float. Determines the maximum distance to the mask that can be measured. Distances between zero and the maximum will be normalized to negative one and one.
+        """
+        # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
+        # please, do not attempt to edit it manually as it will be overriden in the future
+        filterDict = dict(
+            name="CISignedDistanceGradientFromRedMask", attributes=dict(inputMaximumDistance=maximumDistance)
+        )
         self._addFilter(filterDict)
 
     def sixfoldReflectedTile(self, center: Point = (150.0, 150.0), angle: float = 0.0, width: float = 100.0):
@@ -4290,6 +4411,23 @@ class ImageObject:
                 inputWidth=width,
                 inputOpacity=opacity,
             ),
+        )
+        self._addFilter(filterDict)
+
+    def systemToneMap(self, preferredDynamicRange, displayHeadroom: float = 1.0):
+        """
+        Apply a global tone curve to an image that reduces colors of the input image to a desired dynamic range consistent with other frameworks.
+
+        **Arguments:**
+
+        * `preferredDynamicRange` a float. Specifies the preferred dynamic range behavior of the tone mapping. The value should be kCIDynamicRangeStandard, kCIDynamicRangeConstrainedHigh, kCIDynamicRangeHigh or `None`.  If `None` then it will behave as kCIDynamicRangeHigh.
+        * `displayHeadroom` a float. Specifies the current headroom of the intended display.
+        """
+        # the following code is automatically generated with `scripting/imageObjectCodeExtractor.py`
+        # please, do not attempt to edit it manually as it will be overriden in the future
+        filterDict = dict(
+            name="CISystemToneMap",
+            attributes=dict(inputPreferredDynamicRange=preferredDynamicRange, inputDisplayHeadroom=displayHeadroom),
         )
         self._addFilter(filterDict)
 
