@@ -39,7 +39,7 @@ class MP4Context(PNGContext):
 
     def __init__(self):
         if not hasPIL or not hasAV:
-            raise DrawBotError("The package 'PIL' and 'av' is required.")
+            raise DrawBotError("The packages 'PIL' and 'av' are required.")
         super(MP4Context, self).__init__()
         self._frameDurations = []
 
