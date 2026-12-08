@@ -75,6 +75,8 @@ class MP4Context(PNGContext):
         )
         self.stream.height = self.width
         self.stream.width = self.height
+        self.stream.options = {'crf': '20'}
+        self.stream.pix_fmt = 'yuv420p'
 
         try:
             super(MP4Context, self)._writeDataToFile(data, "frame.png", options)
