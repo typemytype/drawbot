@@ -16,7 +16,7 @@ with open("drawBot/drawBotSettings.py", "r") as settings:
     __version__ = found.group(1)
 
 
-externalTools = ("ffmpeg", "gifsicle", "mkbitmap", "potrace")
+externalTools = ("gifsicle", "mkbitmap", "potrace")
 externalToolsSourceRoot = os.path.join(os.path.dirname(__file__), "Resources", "externalTools")
 externalToolsDestRoot = os.path.join(os.path.dirname(__file__), "drawBot", "context", "tools")
 
@@ -39,7 +39,7 @@ setup(
     python_requires=">=3.11",
     packages=["drawBot", "drawBot.context", "drawBot.context.tools", "drawBot.ui"],
     package_data={
-        "drawBot": ["context/tools/ffmpeg", "context/tools/gifsicle", "context/tools/mkbitmap", "context/tools/potrace"]
+        "drawBot": ["context/tools/gifsicle", "context/tools/mkbitmap", "context/tools/potrace"]
     },
     install_requires=[
         "pyobjc",

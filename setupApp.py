@@ -252,7 +252,7 @@ if "-A" in sys.argv:
 
 if "-A" not in sys.argv:
     # make sure the external tools have the correct permissions
-    externalTools = ("ffmpeg", "gifsicle", "mkbitmap", "potrace")
+    externalTools = ("gifsicle", "mkbitmap", "potrace")
     for externalTool in externalTools:
         externalToolPath = os.path.join(resourcesPath, externalTool)
         os.chmod(externalToolPath, 0o775)
